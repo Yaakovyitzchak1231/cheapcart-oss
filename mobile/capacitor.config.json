@@ -1,0 +1,23 @@
+{
+  "appId": "app.cheapcart",
+  "appName": "CheapCart",
+  "webDir": "www",
+  "server": {
+    "url": "https://cheapcart.vercel.app",
+    "cleartext": false,
+    "allowNavigation": [
+      "cheapcart.vercel.app",
+      "www.walmart.com",
+      "walmart.com",
+      "www.costco.com",
+      "www.instacart.com",
+      "marketmavenmd.com",
+      "www.shopsevenmilemarket.com",
+      "www.amazon.com"
+    ]
+  },
+  "ios": {
+    "contentInset": "always",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

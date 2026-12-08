@@ -1,0 +1,9 @@
+.vercel
+.env*
+
+node_modules/
+mobile/node_modules/
+mobile/ios/
+mobile/android/
+Chat
+*.ipa

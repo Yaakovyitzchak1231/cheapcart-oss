@@ -1,0 +1,14 @@
+{
+  "name": "cheapcart-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CheapCart iPhone/Android shell. Loads the live web app and (later) fills each store's cart inside the app.",
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

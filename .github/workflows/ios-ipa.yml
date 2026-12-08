@@ -1,0 +1,65 @@
+name: Build unsigned iOS IPA
+
+# Builds an unsigned CheapCart.ipa on a free GitHub macOS runner, so no Mac and no
+# Apple Developer account are needed. Sideloadly signs it on Yaakov's PC with his own
+# free Apple ID; that signature lasts 7 days and Sideloadly re-signs it automatically.
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "macOS runner label (macos-latest = Apple chip; macos-15-intel when Apple-chip Macs are busy)"
+        default: macos-latest
+
+jobs:
+  ipa:
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Capacitor
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      - name: Add iOS project
+        working-directory: mobile
+        run: npx cap add ios
+
+      - name: CocoaPods
+        working-directory: mobile/ios/App
+        run: pod install
+
+      - name: Build unsigned archive
+        working-directory: mobile/ios/App
+        run: |
+          xcodebuild archive \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE_SPECIFIER=""
+
+      - name: Package IPA
+        run: |
+          cd "$RUNNER_TEMP"
+          mkdir -p Payload
+          cp -R App.xcarchive/Products/Applications/App.app Payload/
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName CheapCart" Payload/App.app/Info.plist || true
+          zip -qry "$GITHUB_WORKSPACE/CheapCart-unsigned.ipa" Payload
+          ls -lh "$GITHUB_WORKSPACE/CheapCart-unsigned.ipa"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CheapCart-unsigned-ipa
+          path: CheapCart-unsigned.ipa
+          retention-days: 30

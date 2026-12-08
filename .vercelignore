@@ -1,0 +1,7 @@
+tests/
+TODO.md
+.netlify/
+.env.local
+/chat/
+netlify.toml
+supabase/

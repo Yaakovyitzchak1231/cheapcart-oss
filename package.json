@@ -1,0 +1,10 @@
+{
+  "name": "cheapcart",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ai-sdk/openai": "^3.0.147",
+    "@copilotkit/runtime": "^1.91.0",
+    "ai": "^6.0.343"
+  }
+}
